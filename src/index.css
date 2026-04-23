@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-background: #050816;
+  --color-primary: #3b82f6;
+  --color-accent: #8b5cf6;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+  body {
+    @apply m-0 min-h-dvh bg-[#050816] font-sans text-white;
+  }
+  #root {
+    @apply min-h-dvh;
+  }
+}
+
+/* Film grain — subtle noise over the scene */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mask-composite-exclude {
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass-panel {
+  @apply rounded-[1.5rem] border border-[#3B82F6]/20 bg-gradient-to-b from-[#0B1A3A]/80 via-[#0A1630]/70 to-[#0A1630]/90 shadow-[0_0_40px_rgba(59,130,246,0.15)] shadow-[inset_0_1px_0_rgba(59,130,246,0.08)] backdrop-blur-xl transition-all duration-300;
+}
+
+.glass-panel:hover {
+  @apply border-[#3B82F6]/50 shadow-[0_0_45px_rgba(59,130,246,0.22)];
+}
+
+.nav-underline-glow {
+@apply absolute -bottom-1 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#3B82F6]/80 via-[#60A5FA]/60 to-[#3B82F6]/40 opacity-0 shadow-[0_0_8px_rgba(59,130,246,0.5)] transition-all duration-300 ease-in-out;
+}
+
+.nav-link:hover .nav-underline-glow {
+  @apply scale-x-100 opacity-100;
+}
+
+.glass-panel-strong {
+  @apply rounded-[1.75rem] border border-[#3B82F6]/30 bg-gradient-to-b from-[#0B1A3A] to-[#0A1630] shadow-[0_0_0_1px_rgba(59,130,246,0.2),0_0_80px_-20px_rgba(59,130,246,0.4)] shadow-[inset_0_1px_0_rgba(59,130,246,0.1)] backdrop-blur-xl;
+}
+
+.text-gradient-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #bfdbfe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-glow-primary {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 28px rgba(59, 130, 246, 0.45),
+    0 0 60px rgba(139, 92, 246, 0.2);
+}
+
+/* Hide default Google button chrome when we wrap custom UI */
+.google-btn-host > div {
+  width: 100% !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+.google-btn-host iframe {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+@keyframes authInputSheen {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.auth-input-animated {
+  position: relative;
+  background-image:
+    linear-gradient(rgba(15, 29, 60, 0.58), rgba(15, 29, 60, 0.58)),
+    linear-gradient(110deg, transparent 28%, rgba(143, 194, 255, 0.18) 48%, transparent 68%);
+  background-size:
+    100% 100%,
+    250% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    180% 0;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-position 0.35s ease;
+}
+
+.auth-input-animated:focus {
+  animation: authInputSheen 1.5s linear infinite;
+  border-color: rgba(120, 161, 220, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(120, 161, 220, 0.45),
+    0 0 16px -8px rgba(84, 165, 241, 0.45);
+}
