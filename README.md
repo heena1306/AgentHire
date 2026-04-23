@@ -1,73 +1,138 @@
-# React + TypeScript + Vite
+🚀 AgentHire – AI Hiring Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AgentHire is a modern **AI-powered hiring dashboard** designed to streamline recruitment workflows.
+It helps manage candidates, track hiring pipelines, and simulate AI-based candidate scoring—all in a clean, premium SaaS-style UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+✨ Features
 
-## React Compiler
+📊 Dashboard Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Real-time hiring insights
+* Job, candidate, and hiring stats
+* AI suggestions & recent activity
 
-## Expanding the ESLint configuration
+👥 Candidate Management
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* Candidate list with match scores
+* Pipeline stages (Applied → Screening → Interview → Selected)
+* Shortlist & move between stages
+* Search and filter functionality
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+📄 Candidate Detail Page
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* Full profile view
+* Experience history
+* AI evaluation & highlights
+* Activity timeline (applied, moved stages, shortlisted)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+🤖 AI Recommendations
+
+* Smart candidate suggestions
+* Match score + reasoning
+* Actions: shortlist & move to pipeline
+
+💼 Jobs Management
+
+* Create, edit, and delete jobs
+* View job-specific pipelines
+
+📅 Interviews
+
+* Schedule tracking
+* Status indicators (Scheduled, Ready, Awaiting)
+
+📈 Analytics
+
+* Hiring performance insights
+* Time-to-hire metrics (mock data)
+
+📤 Resume Upload (AI Simulation)
+
+* Upload PDF resumes (mobile + desktop)
+* Simulated AI match scoring
+* Instant feedback UI
+
+🌙 Dark Mode (Default)
+
+* Premium dark SaaS UI
+* Glassmorphism + blue glow design
+
+---
+
+🛠️ Tech Stack
+
+* **Frontend:** React.js (Vite)
+* **Styling:** Tailwind CSS
+* **State Management:** Context API
+* **Utilities:** date-fns
+* **UI Design:** Glassmorphism + dark theme
+
+---
+
+📂 Project Structure
+
+```bash
+client/
+ ├── src/
+ │   ├── pages/
+ │   │   ├── dashboard/
+ │   │   ├── CandidatesPage.tsx
+ │   │   ├── CandidateDetailPage.tsx
+ │   │   ├── JobsPage.tsx
+ │   │   ├── AIRecommendations.tsx
+ │   │   ├── Interviews.tsx
+ │   │   └── Settings.tsx
+ │   ├── context/
+ │   │   └── DashboardContext.tsx
+ │   ├── components/
+ │   └── utils/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+⚙️ Installation & Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Clone the repository
+git clone https://github.com/your-username/agenthire-dashboard.git
+
+# Navigate to project
+cd agenthire-dashboard/client
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
 ```
+
+---
+
+🎯 Future Improvements
+
+* Backend integration (Firebase / Supabase)
+* Real AI resume parsing
+* Authentication system
+* Notifications & real-time updates
+* Advanced analytics
+
+---
+
+👩‍💻 Author
+
+**Heena Tabassum**
+
+---
+
+⭐ Show your support
+
+If you like this project:
+
+* ⭐ Star the repo
+* 🍴 Fork it
+* 📢 Share it
+
+---
+
